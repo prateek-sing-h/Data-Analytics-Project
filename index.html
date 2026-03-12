@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housing Market Trends</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #8b647d;
+            --accent: #25dbeb;
+            --accent-light: #eff6ff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 max(2rem, 5vw);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .nav-links a:hover { color: var(--text); background: var(--surface); }
+
+        .nav-links a.active {
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* ── HOME ── */
+        .hero {
+            min-height: calc(100vh - 60px);
+            display: grid;
+            place-items: center;
+            padding: 6rem max(2rem, 5vw);
+            background: var(--bg);
+        }
+
+        .hero-inner {
+            max-width: 680px;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--accent-light);
+            padding: 5px 12px;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 520px;
+            line-height: 1.75;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 11px 24px;
+            border-radius: 8px;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+        .btn-primary svg { width: 16px; height: 16px; }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 5rem;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--text);
+        }
+
+        .stat-desc {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 4px;
+        }
+
+        /* ── ABOUT ── */
+        .about-page { min-height: calc(100vh - 60px); padding: 5rem max(2rem, 5vw); }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .about-header {
+            max-width: 600px;
+            margin-bottom: 4rem;
+        }
+
+        .about-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .about-header p {
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            max-width: 1100px;
+        }
+
+        .about-img {
+            aspect-ratio: 4/3;
+            background: url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800') center/cover;
+            border-radius: 12px;
+            background-color: var(--surface);
+        }
+
+        .about-points {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .about-point {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .about-point:first-child { padding-top: 0; }
+        .about-point:last-child { border-bottom: none; }
+
+        .point-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .about-point p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.7;
+            padding-top: 4px;
+        }
+
+        /* ── DASHBOARD / STORY ── */
+        .viz-page { padding: 4rem max(2rem, 5vw); min-height: calc(100vh - 60px); }
+
+        .viz-header {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .viz-header-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+        }
+
+        .viz-header-text p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .viz-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 100px;
+        }
+
+        .viz-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .tableau-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 640px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem max(2rem, 5vw);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        footer a {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .about-split { grid-template-columns: 1fr; }
+            .about-img { aspect-ratio: 16/9; }
+            .stats-row { grid-template-columns: 1fr; }
+            .viz-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ── FADE-IN ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-inner > * { animation: fadeUp 0.5s ease both; }
+        .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+        .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+        .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
+        .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+        .hero-inner > *:nth-child(5) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Housing<span>Trends</span></div>
+        <ul class="nav-links">
+            <li><a href="/" class="{{ 'active' if page == 'home' }}">Home</a></li>
+            <li><a href="/about" class="{{ 'active' if page == 'about' }}">About</a></li>
+            <li><a href="/dashboard" class="{{ 'active' if page == 'dashboard' }}">Dashboard</a></li>
+            <li><a href="/story" class="{{ 'active' if page == 'story' }}">Story</a></li>
+        </ul>
+    </nav>
+
+    <!-- ══ HOME ══ -->
+    {% if page == 'home' %}
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">Tableau Analytics</div>
+            <h1>Visualizing Housing<br><em>Sales Trends</em> &amp; Prices</h1>
+            <p>Analyzing comprehensive King County housing data to uncover key insights on sale prices, renovation impact, and market dynamics.</p>
+            <a href="/dashboard" class="btn-primary">
+                Explore Dashboard
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-num">21,609</div>
+                    <div class="stat-desc">Housing Records</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">$511K</div>
+                    <div class="stat-desc">Avg Sale Price</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">31</div>
+                    <div class="stat-desc">Data Features</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ══ ABOUT ══ -->
+    {% if page == 'about' %}
+    <section class="about-page">
+        <div class="about-header">
+            <div class="section-label">About</div>
+            <h2>Understanding Housing Market Trends</h2>
+            <p>An analysis of King County sale prices and property features — visualized with Tableau to inform strategic decisions.</p>
+        </div>
+        <div class="about-split">
+            <div class="about-img"></div>
+            <div class="about-points">
+                <div class="about-point">
+                    <div class="point-num">01</div>
+                    <p>Address challenges in understanding the factors that influence house prices and sales trends across King County, WA.</p>
+                </div>
+                <div class="about-point">
+                    <div class="point-num">02</div>
+                    <p>Analyze total sales by years since renovation, house age distribution, and the impact of bathrooms, bedrooms, and floors.</p>
+                </div>
+                <div class="about-point">
+                    <div class="point-num">03</div>
+                    <p>Uncover key patterns using Tableau through an interactive dashboard and guided story narrative.</p>
+                </div>
+                <div class="about-point">
+                    <div class="point-num">04</div>
+                    <p>Visualize and interpret housing market patterns to inform pricing strategies and enhance overall market competitiveness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ══ DASHBOARD ══ -->
+    {% if page == 'dashboard' %}
+    <section class="viz-page">
+        <div class="viz-header">
+            <div class="viz-header-text">
+                <h2>House Data Dashboard</h2>
+                <p>Interactive Tableau dashboard — comprehensive housing market insights</p>
+            </div>
+            <span class="viz-badge">Live Embed</span>
+        </div>
+        <div class="tableau-wrap">
+            <div class='tableauPlaceholder' id='viz1772528210295' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gr&#47;GroupProject_17725154349810&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz' style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /><param name='embed_code_version' value='3' /><param name='site_root' value='' /><param name='name' value='GroupProject_17725154349810&#47;Dashboard1' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gr&#47;GroupProject_17725154349810&#47;Dashboard1&#47;1.png' /><param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1772528210295');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                if (divElement.offsetWidth > 800) { vizElement.style.minWidth='1016px'; vizElement.style.maxWidth='100%'; vizElement.style.minHeight='1014px'; vizElement.style.maxHeight=(divElement.offsetWidth*0.75)+'px'; }
+                else if (divElement.offsetWidth > 500) { vizElement.style.minWidth='1016px'; vizElement.style.maxWidth='100%'; vizElement.style.minHeight='1014px'; vizElement.style.maxHeight=(divElement.offsetWidth*0.75)+'px'; }
+                else { vizElement.style.minWidth='1016px'; vizElement.style.maxWidth='100%'; vizElement.style.minHeight='1500px'; vizElement.style.maxHeight=(divElement.offsetWidth*1.77)+'px'; }
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ══ STORY ══ -->
+    {% if page == 'story' %}
+    <section class="viz-page">
+        <div class="viz-header">
+            <div class="viz-header-text">
+                <h2>Housing Market Story</h2>
+                <p>Guided narrative through key housing market insights</p>
+            </div>
+            <span class="viz-badge">Live Embed</span>
+        </div>
+        <div class="tableau-wrap">
+            <div class='tableauPlaceholder' id='viz1772528258183' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gr&#47;GroupProject_17725154349810&#47;Story1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz' style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /><param name='embed_code_version' value='3' /><param name='site_root' value='' /><param name='name' value='GroupProject_17725154349810&#47;Story1' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gr&#47;GroupProject_17725154349810&#47;Story1&#47;1.png' /><param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1772528258183');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width='1016px'; vizElement.style.height='1014px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 HousingTrends &mdash; Group Project, Data Analytics with Tableau</p>
+        <a href="https://public.tableau.com" target="_blank" rel="noopener">Built with Flask &amp; Tableau</a>
+    </footer>
+
+</body>
+</html>
