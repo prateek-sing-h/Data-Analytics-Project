@@ -97,11 +97,3 @@ web: python app.py
 
 The app binds to the `PORT` environment variable automatically, falling back to port `5000` for local development.
 
-## Tableau Integration
-
-The Dashboard and Story pages embed publicly hosted Tableau views from **Tableau Public** (`GroupProject_17725154349810`). The embeds use the Tableau JavaScript API (`viz_v1.js`) and are fully interactive.
-
-- **Dashboard** — `GroupProject_17725154349810/Dashboard1`
-- **Story** — `GroupProject_17725154349810/Story1`
-
-To use your own Tableau workbook, replace the embed code inside the `tableau-embed` divs in [templates/index.html](templates/index.html).
